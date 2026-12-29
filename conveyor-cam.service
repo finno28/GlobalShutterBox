@@ -1,0 +1,15 @@
+[Unit]
+Description=Conveyor belt camera (2 fps while belt moves)
+After=local-fs.target
+
+[Service]
+EnvironmentFile=/etc/default/conveyor-cam
+WorkingDirectory=/var/lib/conveyor-cam
+ExecStart=/usr/bin/python3 /opt/conveyor-cam/capture.py
+Restart=always
+RestartSec=3
+SupplementaryGroups=video gpio
+User=conveyor
+
+[Install]
+WantedBy=multi-user.target

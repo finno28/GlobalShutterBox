@@ -1,0 +1,13 @@
+[Unit]
+Description=Conveyor camera web gallery (port 8080)
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/default/conveyor-cam
+ExecStart=/usr/bin/python3 /opt/conveyor-cam/gallery.py
+Restart=always
+RestartSec=3
+User=conveyor
+
+[Install]
+WantedBy=multi-user.target

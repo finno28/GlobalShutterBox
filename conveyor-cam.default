@@ -1,0 +1,22 @@
+# Settings for conveyor-cam. Edit, then: sudo systemctl restart conveyor-cam
+FPS=2
+WIDTH=1920
+HEIGHT=1200
+# Short manual exposure avoids blur on a moving belt. Check range with:
+#   v4l2-ctl -d /dev/video0 --list-ctrls     (empty = auto exposure)
+EXPOSURE=
+JPEG_QUALITY=90
+# Tune with: sudo systemctl stop conveyor-cam; sudo -u conveyor bash -c 'set -a; . /etc/default/conveyor-cam; python3 /opt/conveyor-cam/capture.py --debug'
+MOTION_THRESHOLD=1.5
+START_FRAMES=2
+STOP_FRAMES=6
+OUT_DIR=/var/lib/conveyor-cam/images
+MIN_FREE_GB=5
+# Lamp relay: BCM GPIO number of the relay's IN wire (empty = no lamp)
+RELAY_PIN=17
+# 1 = relay switches on when IN is high, 0 = low-level trigger (the Seengreat 1-ch relay is 0)
+RELAY_ACTIVE_HIGH=0
+# Seconds without movement before the lamp goes off (30 for testing, 300 in production)
+LIGHT_OFF_AFTER=30
+# Seconds to ignore motion after the lamp switches (the light change is not belt motion)
+LIGHT_SETTLE=3
